@@ -6,10 +6,14 @@ botao.addEventListener("click", function () {
 
     mensagem.hidden = !mensagem.hidden;
 
-    if (mensagem.hidden) {
-        botao.textContent = "Conhecça minha proposta";      
+    const expandido = !mensagem.hidden;
+
+    botao.setAttribute("aria-expanded", expandido);
+
+    if (expandido) {
+        botao.textContent = "Ocultar mensagem";      
     } else {
-        botao.textContent = "Ocultar mensagem";
+        botao.textContent = "Conheça minha proposta";
     }
     
 });

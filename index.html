@@ -1,20 +1,40 @@
 <!DOCTYPE html>
-<HTMl lang="pt-BR">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UFT-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portifólio Profissional</title>
+    <title>Marco Silva | Portifólio Profissional</title>
+    <meta name="description" content="Portfólio profissional de Marco Silva, Enegenheiro de Software, com foco em gestão, tecnologia, desenvolvimento de sistemas e soluções digitais.">
+    
+    <meta property="og:title" content="Marco Silva | Portfólio Profissional">
+
+    <meta property="og:description" content="Gestão, tecnologia e desenvolvimento de soluções digitais.">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:url" content="https://marcosilva-hub.github.io">
+
+    <meta property="og:locale" content="pt_BR">
+    
+    <meta property="og:site_name" content="Marco Silva">
+    
+    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
 <body>
 
+    <a href="#conteudo-principal" class="atalho-conteudo">
+        Pular para o conteúdo
+    </a>
+
     <header class="cabecalho">
 
-        <a href="#" class="logo">Marco Silva</a>
+        <a href="#inicio" class="logo">Marco Silva</a>
 
-        <nav class="menu">
+        <nav class="menu" aria-label="Navegação principal">
             <a href="#inicio">Início</a>
             <a href="#sobre">Sobre</a>
             <a href="#habilidades">Habilidades</a>
@@ -24,27 +44,42 @@
 
     </header>
     
-    <main>
+    <main id="conteudo-principal">
 
-        <section id="inicio" class="="apresentacao">
+        <section id="inicio" class="apresentacao">
+            
+            <div class="apresentacao-conteudo"> 
+
+                <span class="identificador">
+                    GESTÃO . TECNOLOGIA . INOVAÇÃO
+                </span>
+            
     
-    <h1>Transformando problemas em soluções digitais.</h1>
+                <h1>Transformando problemas em soluções digitais.</h1>
 
-    <p>
-        Sou formado em Administração e estudante de Engenharia de Software.
-        Interessado em tecnologias, desenvolvimento de sistemas e soluções 
-        digitais para negócios.
-    </p>
+            
 
-    <button id="botao-apresentacao" type="button">
-        Conheça minha proposta
-    </button>
+                <p>
+                    Sou formado em Administração e estudante de Engenharia de Software.
+                    Interessado em tecnologias, desenvolvimento de sistemas e soluções 
+                    digitais para negócios.
+                </p>
 
-    <p id="mensagem-extra" hidden>
-        Meu objetivo é unir conhecimentos de negócios e tecnologias
-        para desenvolver soluções digitais que simplifiquem processos
-        e resolvam problemas reais.
-    </p>
+                <button 
+                    id="botao-apresentacao" 
+                    type="button"
+                    aria-controls="mensagem-extra"
+                    aria-expanded="false"
+                    >
+                    Conheça minha proposta
+                </button>
+
+                <p id="mensagem-extra" hidden>
+                    Meu objetivo é unir conhecimentos de negócios e tecnologias
+                    para desenvolver soluções digitais que simplifiquem processos
+                    e resolvam problemas reais.
+                </p>
+            </div>
 
         </section>
 
@@ -53,7 +88,7 @@
 
             <p>
                 Sou formado em Administração e atualmente curso Engenharia 
-                de Software. Minha Trajetória está sendo construída na 
+                de Software. Minha trajetória está sendo construída na 
                 interseção entre gestão e tecnologia.
             </p>
 
@@ -64,7 +99,7 @@
             </p>
 
             <p>
-                Na Enegenharia de Software, estou aprofundando os
+                Na Engenharia de Software, estou aprofundando os
                 conhecimentos técnicos necessários para transformar
                 essa compreensão em aplicações, sistemas e ferramentas digitais.
             </p>
@@ -86,44 +121,47 @@
                 em tecnologia e engenharia de software.
             </p>
 
-            <div class="grupo-habilidades">
+            <div class="lista-habilidades">
 
-                <h3>Gestão e análise</h3>
+                <div class="grupo-habilidades">
 
-                <ul>
-                    <li>Administração</li>
-                    <li>Análise de processos</li>
-                    <li>Organização e gestão</li>
-                    <li>Identificação de oportunidades de melhoria</li>
-                </ul>
+                    <h3>Gestão e análise</h3>
 
-            </div>
+                    <ul>
+                        <li>Administração</li>
+                        <li>Análise de processos</li>
+                        <li>Organização e gestão</li>
+                        <li>Identificação de oportunidades de melhoria</li>
+                    </ul>
 
-            <div class="grupo-habilidades">
+                </div>
 
-                <h3>Desenvolvimento e tecnologia</h3>
+                <div class="grupo-habilidades">
 
-                <ul>
-                    <li>HTML — conhecimentos aplicados</li>
-                    <li>CSS — conhecimentos aplicados</li>
-                    <li>JavaScript — em desenvolvimento</li>
-                    <li>Python — em desenvolvimento</li>
-                    <li>Git e GitHub — utilização prática</li>
-                </ul>
+                    <h3>Desenvolvimento e tecnologia</h3>
 
-            </div>
+                    <ul>
+                        <li>HTML — conhecimentos aplicados</li>
+                        <li>CSS — conhecimentos aplicados</li>
+                        <li>JavaScript — em desenvolvimento</li>
+                        <li>Python — em desenvolvimento</li>
+                        <li>Git e GitHub — utilização prática</li>
+                    </ul>
 
-            <div class="grupo-habilidades">
+                </div>
 
-                <h3>Áreas de interesse</h3>
+                <div class="grupo-habilidades">
 
-                <ul>
-                    <li>Desenvolvimento de sistemas</li>
-                    <li>Automação de processos</li>
-                    <li>Inteligência artificial aplicada a negócios</li>
-                    <li>Soluções digitais para problemas reais</li>
-                </ul>
+                    <h3>Áreas de interesse</h3>
 
+                    <ul>
+                        <li>Desenvolvimento de sistemas</li>
+                        <li>Automação de processos</li>
+                        <li>Inteligência artificial aplicada a negócios</li>
+                        <li>Soluções digitais para problemas reais</li>
+                    </ul>
+
+                </div>
             </div>
 
         </section>
@@ -139,7 +177,7 @@
                 soluções digitais.
             </p>
 
-            <div class="cartao-projeto">
+            <article class="cartao-projeto">
 
                 <h3>Portfólio profissional</h3>
 
@@ -171,7 +209,7 @@
                     interatividade e versionamento de código.
                 </p>
 
-            </div>
+            </article>
 
         </section>
 
@@ -213,7 +251,7 @@
     <footer class="rodape">
 
         <p>
-            @ 2026 Marco Silva. Todos os direitos reservados.
+            &copy; 2026 Marco Silva. Todos os direitos reservados.
         </p>
 
         <p>

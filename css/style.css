@@ -1,35 +1,88 @@
-/* Configurações gerais da página */
 
-body{
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f8;
-    color: #263238;
+/* =================================
+   1. IDENTIDADE VISUAL
+================================= */
+
+:root {
+    --cor-principal: #16324f;
+    --cor-principal-hover: #285477;
+    --cor-destaque: #8ecae6;
+
+    --cor-fundo: #f4f6f8;
+    --cor-superficie: #ffffff;
+    --cor-texto: #263238;
+    --cor-texto-secundario: #52616b;
+    --cor-borda: #dce2e8;
+
+    --fonte-principal: Arial, sans-serif;
+
+    --largura-conteudo: 1100px;
+    --espacamento-secao: 80px;
+}
+
+/* =================================
+   2. CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
     margin: 0;
-    padding: 40px;
+    padding: 0;
 }
 
-/* Título principal */
-
-h1{
-    color: #16324f;
-    font-size: 36px;
+h1, h2, h3, h4 {
+    color: var(--cor-principal);
 }
 
-/* Texto */
+h2 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
 
-p{
+h3 {
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+h4 {
     font-size: 18px;
-    line-height: 1.6;
+    margin-bottom: 12px;
 }
 
-/* Cabeçalho*/
+p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* =================================
+   3. CABEÇALHO E NAVEGAÇÃO
+================================= */
 
 .cabecalho {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #16324f;
-    padding: 20px 40px;
+
+    background-color: var(--cor-principal);
+
+    padding: 22px max(30px, calc((100% - var(--largura-conteudo)) / 2));
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .logo {
@@ -41,6 +94,7 @@ p{
 
 .menu {
     display: flex;
+    align-items: center;
     gap: 25px;
 }
 
@@ -48,274 +102,233 @@ p{
     color: white;
     text-decoration: none;
     font-size: 16px;
+    transition: color 0.2s;
 }
 
 .menu a:hover {
-    color: #8ecae6;
+    color: var(--cor-destaque);
 }
 
-/* Apresentação */
+/* =================================
+   4. APRESENTAÇÃO INICIAL
+================================= */
+
+.apresentacao {
+    width: 100%;
+    margin: 0;
+    padding: 100px max(30px, calc((100% - var(--largura-conteudo)) /2)) 90px;
+
+    background-color: var(--cor-superficie);
+}
+
+.apresentacao-conteudo {
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+.identificador {
+    display: inline-block;
+
+    color: var(--cor-principal);
+    background-color: #e8f1f8;
+
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    margin-bottom: 25px;
+}
 
 .apresentacao h1 {
-    font-size: 42px;
+    font-size: 46px;
     line-height: 1.2;
+    max-width: 850px;
+    margin-top: 0;
+    margin-bottom: 25px;
 }
 
 .apresentacao p {
-    max-width: 650px;
+    max-width: 750px;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 25px;
 }
 
-/* Responsividade para celulares */
-
-@media (max-width: 600px) {
-
-    .cabecalho {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px;
-    }
-    
-    .menu {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .apresentacao {
-        padding: 50px 20px;        
-    }
-
-    .apresentacao h1 {
-        font-size: 30px;
-    }
-
-    .apresentacao p {
-        font-size: 16px;
-    }
-
-    .sobre {
-    padding: 40px 20px;
-    }
-
-    .sobre h2 {
-        font-size: 26px;
-    }
-
-    .sobre p {
-        font-size: 16px;
-    }
-
-    .habilidades {
-        padding: 40px 20px;
-    }
-
-    .habilidades h2 {
-        font-size: 26px;
-    }
-
-    .descricao-habilidades {
-        font-size: 16px;
-    }
-
-    .grupo-habilidades h3 {
-        font-size: 19px;
-    }
-
-    .projetos {
-        padding: 40px 20px;
-    }
-
-    .projetos h2 {
-        font-size: 26px;
-    }
-
-    .descricao-projetos {
-        font-size: 16px;
-    }
-
-    .cartao-projeto {
-        padding: 20px;
-    }
-
-    .cartao-projeto h3 {
-        font-size: 21px;
-    }
-
-    .contato {
-        padding: 40px 20px;
-    }
-
-    .contato h2 {
-        font-size: 26px;
-    }
-
-    .contato p {
-        font-size: 16px;
-    }
-
-    .links-contato {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-
-
-
-/* Botão de apresentação */
+/* =================================
+   5. BOTÃO DE APRESENTAÇÃO
+================================= */
 
 #botao-apresentacao {
-    background-color: #16324f;
+    background-color: var(--cor-principal);
     color: white;
+
     border: none;
     padding: 14px 24px;
     border-radius: 6px;
+
     font-size: 16px;
     cursor: pointer;
+
+    transition: background-color 0.2s;
 }
 
 #botao-apresentacao:hover {
-    background-color: #285477;
+    background-color: var(--cor-principal-hover);
+}
+
+#botao-apresentacao:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 4px;
 }
 
 #mensagem-extra {
     margin-top: 20px;
+    max-width: 750px;
 }
 
-/* Seção sobre mim */
+/* =================================
+   6. SEÇÃO SOBRE
+================================= */
 
 .sobre {
-    padding: 60px 40px;
-    max-width: 900px;
-}
-
-.sobre h2 {
-    color: #16324f;
-    font-size: 32px;
-    margin-bottom: 25px;
+    padding: var(--espacamento-secao) 30px;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
 }
 
 .sobre p {
     max-width: 750px;
-    font-size: 17px;
-    line-height: 1.7;
     margin-bottom: 18px;
 }
 
-/* Habilidades */
-
+/* =================================
+   7. SEÇÃO HABILIDADES
+================================= */
 .habilidades {
-    padding: 60px 40px;
-    max-width: 900px;
+    padding: var(--espacamento-secao) 30px;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
 }
 
-.habilidades h2 {
-    color: #16324f;
-    font-size: 32px;
-    margin-bottom: 20px;
-}
-
-.descricao-habilidades {
-    max-width: 750px;
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 35px;
+.lista-habilidades {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
 .grupo-habilidades {
-    margin-bottom: 30px;
+    background-color: var(--cor-superficie);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+
+    padding: 25px;
+    margin-bottom: 0;
+
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.grupo-habilidades h3 {
-    color: #16324f;
-    font-size: 21px;
-    margin-bottom: 12px;
+.grupo-habilidades:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(22, 50, 79, 0.08);
 }
 
-.grupo-habilidades ul {
-    padding-left: 25px;
+.grupo-habilidades:last-child {
+    grid-column: 1 / -1;
 }
 
-.grupo-habilidades li {
-    font-size: 16px;
-    line-height: 1.8;
-}
 
-/* Projetos */
+
+/* =================================
+   8. SEÇÃO PROJETOS
+================================= */
 
 .projetos {
-    padding: 60px 40px;
-    max-width: 900px;
-}
-
-.projetos h2 {
-    color: #16324f;
-    font-size: 32px;
-    margin-bottom: 20px;
+    padding: var(--espacamento-secao) 30px;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
 }
 
 .descricao-projetos {
     max-width: 750px;
-    font-size: 17px;
-    line-height: 1.7;
     margin-bottom: 35px;
 }
 
 .cartao-projeto {
-    background-color: white;
-    padding: 30px;
-    border-radius: 8px;
-    border: 1px solid #dce2e8;
+    background-color: var(--cor-superficie);
+
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid var(--cor-borda);
+    box-shadow: 0 3px 12px rgba(22, 50, 79, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cartao-projeto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(22, 50, 79, 0.09);
 }
 
 .cartao-projeto h3 {
-    color: #16324f;
-    font-size: 23px;
     margin-top: 0;
 }
 
 .status-projeto {
     display: inline-block;
+
     background-color: #e8f1f8;
-    color: #16324f;
+    color: var(--cor-principal);
+
     padding: 6px 12px;
     border-radius: 20px;
+
     font-size: 13px;
     margin-bottom: 15px;
 }
 
 .cartao-projeto h4 {
-    color: #16324f;
+    color: var(--cor-principal);
     margin-top: 25px;
 }
 
-.cartao-projeto p,
-.cartao-projeto li {
+.cartao-projeto p {
     font-size: 16px;
     line-height: 1.7;
 }
 
-.cartao-projeto ul {
-    padding-left: 25px;
+.cartao-projeto li {
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
-/* Contato */
+.cartao-projeto ul {
+    list-style: none;
+    padding: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =================================
+   9. SEÇÃO CONTATO
+================================= */
 
 .contato {
-    padding: 60px 40px;
-    max-width: 900px;
-}
-
-.contato h2 {
-    color: #16324f;
-    font-size: 32px;
-    margin-bottom: 20px;
+    padding: var(--espacamento-secao) 30px;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
 }
 
 .contato p {
     max-width: 650px;
-    font-size: 17px;
-    line-height: 1.7;
     margin-bottom: 30px;
 }
 
@@ -326,23 +339,28 @@ p{
 }
 
 .links-contato a {
-    background-color: #16324f;
+    background-color: var(--cor-principal);
     color: white;
+
     text-decoration: none;
     padding: 12px 22px;
     border-radius: 6px;
+
     transition: background-color 0.2s;
 }
 
 .links-contato a:hover {
-    background-color: #285477;
+    background-color: var(--cor-principal-hover);
 }
 
-/* Rodapé */
+/* =================================
+   10. RODAPÉ
+================================= */
 
 .rodape {
-    background-color: #16324f;
+    background-color: var(--cor-principal);
     color: white;
+
     text-align: center;
     padding: 25px 20px;
 }
@@ -351,3 +369,94 @@ p{
     font-size: 14px;
     margin: 8px 0;
 }
+
+/* =================================
+   11. RESPONSIVIDADE
+================================= */
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 130px;
+    }
+    .cabecalho {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .apresentacao {
+        padding: 65px 20px;
+    }
+
+    .apresentacao h1 {
+        font-size: 32px;
+    }
+
+    .identificador {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+    }
+
+    .sobre,
+    .habilidades,
+    .projetos,
+    .contato {
+        padding: 50px 20px;
+    }
+
+    .sobre h2,
+    .habilidades h2,
+    .projetos h2,
+    .contato h2 {
+        font-size: 27px;
+    }
+
+    .cartao-projeto {
+        padding: 20px;
+    }
+
+    .cartao-projeto h3 {
+        font-size: 21px;
+    }
+
+    .links-contato {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .lista-habilidades {
+        grid-template-columns: 1fr;
+    }
+
+    .grupo-habilidades:last-child {
+        grid-column: auto;
+    }
+   /* =================================
+   12. Acessibilidade
+================================= */
+
+    .atalho-conteudo {
+        position: absolute;
+        top: -100px;
+        left: 20px;
+
+        background-color: var(--cor-principal);
+     color: white;
+
+        padding: 12px 18px;
+        border-radius: 6px;
+
+        z-index: 1000;
+    }
+
+    .atalho-conteudo:focus {
+        top: 20px;
+    }
+}   
